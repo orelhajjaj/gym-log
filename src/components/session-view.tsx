@@ -41,7 +41,7 @@ function beep(ctxRef: { current: AudioContext | null }) {
 }
 
 export function SessionView({ day, onBack }: { day: number; onBack: () => void }) {
-  const { week, logs, elbows, saveLog, saveElbow, saved, offline } = useStore();
+  const { week, logs, elbows, saveLog, saveElbow, saved, status } = useStore();
   const session = dayPlan(day);
   const meta = weekMeta(week);
   const firstOpen = (() => {
@@ -197,7 +197,7 @@ export function SessionView({ day, onBack }: { day: number; onBack: () => void }
         <p>
           שבוע {week} · {session.code}
         </p>
-        <p className="save-state">{offline ? "ממתין לרשת" : saved ? "נשמר" : `${slot + 1}/6`}</p>
+        <p className="save-state">{saved || status === "מסנכרן…" ? status : `${slot + 1}/6`}</p>
       </header>
       <div className="slot-row" role="tablist" aria-label="תרגילים">
         {session.exercises.map((item, index) => {

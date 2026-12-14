@@ -16,6 +16,7 @@ import {
   type WeighIn,
 } from "@/lib/training";
 import { useStore } from "./store";
+import { SyncPanel } from "./sync-panel";
 import { WeekBar } from "./week-bar";
 
 function parseKg(raw: string) {
@@ -89,7 +90,7 @@ function Spark({ weights }: { weights: WeighIn[] }) {
 }
 
 export function TrackView({ onOpen }: { onOpen: (day: number, week?: number) => void }) {
-  const { week, setWeek, logs, weights, saveWeight, ready, offline, saved } = useStore();
+  const { week, setWeek, logs, weights, saveWeight, status } = useStore();
   const [copied, setCopied] = useState(false);
   const latest = latestWeigh(weights);
   const ordered = [...weights].sort((a, b) => a.week - b.week || (a.which === "friday" ? -1 : 1));
@@ -122,8 +123,9 @@ export function TrackView({ onOpen }: { onOpen: (day: number, week?: number) => 
           <h1>מעקב</h1>
           <p>שקילה, נפח, והרמות המרכזיות</p>
         </div>
-        <p className="save-state">{!ready ? "טוען" : offline ? "ממתין לרשת" : saved ? "נשמר" : ""}</p>
+        <p className="save-state">{status}</p>
       </header>
+      <SyncPanel />
       <WeekBar />
       <section className="panel">
         <p className="kicker">משקל גוף</p>

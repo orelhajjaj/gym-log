@@ -90,6 +90,51 @@ h2 { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
   padding: 14px 14px 16px;
 }
 .install { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
+.sync-card {
+  margin-top: 14px;
+  background: var(--card);
+  border: 1px solid rgba(240, 180, 41, 0.45);
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.sync-card p { color: var(--muted); font-size: 0.92rem; }
+.sync-card .kicker { color: var(--amber); }
+.sync-card[data-state="synced"], .sync-card[data-state="syncing"] {
+  border-color: rgba(223, 242, 90, 0.35);
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+.sync-card[data-state="synced"] .kicker, .sync-card[data-state="syncing"] .kicker { color: var(--lime); }
+.sync-card[data-state="offline"] { flex-direction: row; align-items: center; justify-content: space-between; }
+.sync-card a { color: var(--lime); font-size: 0.88rem; font-weight: 650; }
+.sync-actions { display: flex; gap: 6px; }
+.sync-actions button, .sync-form button {
+  height: 40px;
+  padding-inline: 14px;
+  border-radius: 12px;
+  border: 0;
+  background: var(--lime);
+  color: var(--ink);
+  font-weight: 750;
+}
+.sync-actions .ghost { height: 40px; background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.sync-form { display: flex; gap: 8px; margin-top: 4px; }
+.sync-form input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card-2);
+  color: var(--text);
+  padding-inline: 12px;
+  font-size: 16px;
+}
+.sync-form button:disabled { opacity: 0.45; }
 .install p, .note-card p, .guide p, .fine, .lead { color: var(--muted); }
 .install button, .text-btn {
   background: transparent;

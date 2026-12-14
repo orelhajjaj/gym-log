@@ -12,10 +12,11 @@ import {
   weightOf,
 } from "@/lib/training";
 import { useStore } from "./store";
+import { SyncPanel } from "./sync-panel";
 import { WeekBar } from "./week-bar";
 
 export function HomeView({ onOpen }: { onOpen: (day: number) => void }) {
-  const { week, logs, weights, ready, offline, saved } = useStore();
+  const { week, logs, weights, ready, status, sync } = useStore();
   const [weekday, setWeekday] = useState<number | null>(null);
   const [install, setInstall] = useState(false);
 
@@ -51,9 +52,10 @@ export function HomeView({ onOpen }: { onOpen: (day: number) => void }) {
           </div>
         </div>
         <p className="save-state" aria-live="polite">
-          {!ready ? "טוען" : offline ? "ממתין לרשת" : saved ? "נשמר" : ""}
+          {status}
         </p>
       </header>
+      {(sync === "local" || sync === "denied") && <SyncPanel compact />}
       <WeekBar />
       {install && (
         <div className="install">
